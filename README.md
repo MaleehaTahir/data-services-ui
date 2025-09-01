@@ -1,70 +1,140 @@
-# Getting Started with Create React App
+# Aspen Data Services - React Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React application for running CPR simulations and data services.
 
-## Available Scripts
+## Project Structure
 
-In the project directory, you can run:
+```
+src/
+├── components/           # Reusable UI components
+│   ├── common/          # Common components used across pages
+│   │   └── Chatbot.jsx
+│   ├── layout/          # Layout components
+│   │   ├── Header.jsx
+│   │   └── Footer.jsx
+│   ├── ui/              # Basic UI components
+│   │   ├── Button.jsx
+│   │   ├── Input.jsx
+│   │   ├── Modal.jsx
+│   │   └── Card.jsx
+│   └── forms/           # Form-specific components
+├── pages/               # Page components
+│   ├── HomePage.jsx
+│   ├── SimulatePage.jsx
+│   ├── LegalTerms.jsx
+│   └── PrivacyPolicy.jsx
+├── hooks/               # Custom React hooks
+│   ├── useClickOutside.js
+│   └── useChatbot.js
+├── services/            # API services
+│   └── api.js
+├── utils/               # Utility functions
+│   └── index.js
+├── constants/           # Application constants
+│   └── index.js
+├── context/             # React context for state management
+│   └── AppContext.js
+├── types/               # Type definitions (JSDoc)
+│   └── index.js
+├── assets/              # Static assets
+│   ├── images/
+│   └── animations/
+└── legal/               # Legal content components
+    ├── LegalTermsContents.jsx
+    └── PrivacyPolicyContent.jsx
+```
 
-### `npm start`
+## Key Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Component Architecture
+- **Modular Components**: Reusable components organized by purpose
+- **Layout Components**: Header, Footer for consistent layout
+- **UI Components**: Basic building blocks (Button, Input, Modal, Card)
+- **Page Components**: Main page components
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### State Management
+- **React Context**: Global state management with AppContext
+- **Custom Hooks**: Reusable logic (useClickOutside, useChatbot, etc.)
+- **Local State**: Component-specific state management
 
-### `npm test`
+### API Integration
+- **Centralized API Service**: Axios-based API client with interceptors
+- **Service Modules**: Organized by feature (simulationService, userService)
+- **Error Handling**: Consistent error handling across API calls
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Utilities
+- **Download Functions**: File download utilities
+- **Data Conversion**: CSV/JSON conversion utilities
+- **Date Formatting**: Date utility functions
+- **Debouncing**: Performance optimization utilities
 
-### `npm run build`
+### Constants
+- **Configuration**: App configuration constants
+- **Routes**: Route definitions
+- **Status Types**: Service status constants
+- **Default Values**: Form default values
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Best Practices Implemented
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. **Separation of Concerns**: Clear separation between UI, logic, and data
+2. **Reusability**: Components and hooks designed for reuse
+3. **Maintainability**: Organized folder structure for easy navigation
+4. **Scalability**: Modular architecture for easy feature addition
+5. **Performance**: Custom hooks for optimized re-renders
+6. **Error Handling**: Consistent error handling patterns
+7. **Type Safety**: JSDoc type definitions for better development experience
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Getting Started
 
-### `npm run eject`
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+2. Start the development server:
+   ```bash
+   npm start
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. Build for production:
+   ```bash
+   npm run build
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Development Guidelines
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Adding New Components
+1. Create component in appropriate directory under `components/`
+2. Export from `components/index.js`
+3. Use JSDoc for type documentation
 
-## Learn More
+### Adding New Pages
+1. Create page component in `pages/`
+2. Add route in `App.js`
+3. Update constants if needed
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Adding New API Services
+1. Create service function in `services/api.js`
+2. Add error handling
+3. Update constants if needed
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Adding New Hooks
+1. Create hook in `hooks/`
+2. Export from `components/index.js`
+3. Document with JSDoc
 
-### Code Splitting
+## Dependencies
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- React 19.1.0
+- React Router DOM 7.7.0
+- Axios 1.11.0
+- Lucide React 0.536.0
+- Lottie React 2.4.1
 
-### Analyzing the Bundle Size
+## Environment Variables
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Create a `.env` file in the root directory:
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+REACT_APP_API_URL=http://localhost:8080
+```
