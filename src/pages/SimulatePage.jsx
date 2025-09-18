@@ -17,10 +17,25 @@ function SimulatePage() {
 
   const [form, setForm] = useState(DEFAULT_SIMULATION_FORM);
 
+  // Test API call on component mount
+  useEffect(() => {
+    const testApiCall = async () => {
+      try {
+        console.log('Testing API call with default form data:', DEFAULT_SIMULATION_FORM);
+        const response = await simulationService.runSimulation(DEFAULT_SIMULATION_FORM);
+        console.log('Test API call successful:', response);
+      } catch (error) {
+        console.error('Test API call failed:', error);
+      }
+    };
+    
+    testApiCall(); // Test API call on component mount
+  }, []);
+
   const [chatOpen, setChatOpen] = useState(false);
   const [userInput, setUserInput] = useState('');
   const [messages, setMessages] = useState([
-    { sender: 'bot', text: "I'm still awaiting to be allowed access to the CPR codebase..." }
+    { sender: 'bot', text: "Error Code: AZURE_OPENAI_CONNECTION_FAILED" }
   ]);
 
   const handleSend = () => {
@@ -30,7 +45,7 @@ function SimulatePage() {
     setTimeout(() => {
       setMessages((prev) => [
         ...prev,
-        { sender: 'bot', text: "I'm still awaiting to be allowed access to the CPR codebase..." }
+        { sender: 'bot', text: "Error Code: AZURE_OPENAI_CONNECTION_FAILED" }
       ]);
     }, 500);
   };
@@ -123,6 +138,8 @@ function SimulatePage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    console.log('Form data being sent:', form);
+
     setStatusModal({
       show: true,
       message: 'Running simulation...',
@@ -132,20 +149,31 @@ function SimulatePage() {
     });
 
     try {
+      console.log('About to call simulationService.runSimulation with form:', form);
       const res = await simulationService.runSimulation(form);
+      
+      console.log('API Response:', res);
+      console.log('Response structure:', {
+        logs: res?.logs,
+        calcs_all: res?.logs?.calcs_all,
+        calcs_1_year: res?.logs?.calcs_1_year,
+        summary: res?.logs?.summary
+      });
 
-      setCalcsAll(res.data?.logs?.calcs_all || null);
-      setCalcs1Year(res.data?.logs?.calcs_1_year || null);
+      setCalcsAll(res?.logs?.calcs_all || null);
+      setCalcs1Year(res?.logs?.calcs_1_year || null);
 
       setStatusModal({
         show: true,
         message: 'Simulation completed successfully!',
         isError: false,
         isLoading: false,
-        payload: res.data?.logs?.summary || null,
+        payload: res?.logs?.summary || null,
       });
     } catch (err) {
-      const errorMsg = err.response?.data?.detail || 'Simulation failed';
+      console.error('Simulation error:', err);
+      console.error('Error response:', err.response);
+      const errorMsg = err.response?.data?.detail || err.message || 'Simulation failed';
 
       setStatusModal({
         show: true,

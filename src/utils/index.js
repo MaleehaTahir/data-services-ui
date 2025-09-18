@@ -1,9 +1,13 @@
 // API service functions
+
+// Use environment variable for API URL, fallback to hardcoded URL
+const base_url = process.env.REACT_APP_API_URL || 'https://sim-api-v3.wonderfulsky-c64a3fe0.uksouth.azurecontainerapps.io';
+
 export const apiService = {
   // Simulation API
   runSimulation: async (formData) => {
     try {
-      const response = await fetch('http://localhost:8080/simulate', {
+      const response = await fetch(`${base_url}/simulate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

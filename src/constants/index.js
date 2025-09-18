@@ -1,6 +1,6 @@
 // Application constants
 export const APP_CONFIG = {
-  API_BASE_URL: process.env.REACT_APP_API_URL || 'http://localhost:8080',
+  API_BASE_URL: process.env.REACT_APP_API_URL || 'http://localhost:8000',
   APP_NAME: 'Aspen Data Services',
   VERSION: '1.0.0',
 };
